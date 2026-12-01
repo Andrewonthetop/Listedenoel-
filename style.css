@@ -165,8 +165,8 @@ h1 {
   padding: 8px 10px;
   border-radius: 6px;
   font-size: 0.88rem !important;
-  margin-top: auto;
 }
+.pousse { flex: 1; }
 .boutons { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* ---------- Comparatif ---------- */
@@ -206,6 +206,108 @@ td.mieux::after { content: " ✓"; color: #2d8a4e; }
   gap: 24px;
 }
 
+/* ---------- Menu ---------- */
+html { scroll-behavior: smooth; }
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  background: #ffffff14;
+  border: 1px solid #ffffff30;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+.menu a:hover { background: #d62839; transform: translateY(-2px); }
+
+.numero {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.78rem;
+  color: #f4c95d;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.section + .section { border-top: 1px dashed #ffffff22; margin-top: 30px; padding-top: 50px; }
+
+/* ---------- Cadeaux mis en avant ---------- */
+#zone-vedettes { display: grid; gap: 30px; }
+.vedette {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  background: #fffaf0;
+  color: #2b2b2b;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px #0007;
+  border: 3px solid #f4c95d;
+  transition: transform 0.2s;
+}
+.vedette:hover { transform: translateY(-5px); }
+.vedette.inverse .vedette-image { order: 2; }
+.vedette-image {
+  background: #f2f2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+}
+.vedette-image img { width: 100%; height: 100%; max-height: 420px; object-fit: contain; }
+.vedette-contenu {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.badge {
+  align-self: flex-start;
+  background: #1b4332;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.vedette h3 { font-size: 1.7rem; line-height: 1.15; }
+.vedette-desc { color: #555; }
+.points { list-style: none; display: grid; gap: 8px; }
+.points li { padding-left: 28px; position: relative; }
+.points li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #dff3e4;
+  color: #2d8a4e;
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vedette-bas {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}
+.vedette-prix .prix { font-size: 1.8rem; }
+.ancien-prix { text-decoration: line-through; color: #999; margin-right: 10px; }
+.bouton.gros { padding: 14px 24px; font-size: 1.05rem; }
+
 /* ---------- Pied de page ---------- */
 footer {
   position: relative;
@@ -221,4 +323,8 @@ footer .note { font-size: 0.78rem; margin-top: 6px; opacity: 0.8; }
 @media (max-width: 760px) {
   .duo { grid-template-columns: 1fr; }
   .ou { justify-self: center; }
+  .vedette { grid-template-columns: 1fr; }
+  .vedette.inverse .vedette-image { order: 0; }
+  .vedette-image { min-height: 240px; }
+  .vedette-contenu { padding: 22px; }
 }

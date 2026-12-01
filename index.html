@@ -17,32 +17,41 @@
     <h1>Ma liste de Noël</h1>
     <p class="intro">Voici les cadeaux qui me feraient plaisir. Clique sur un bouton pour aller sur le site du cadeau !</p>
     <p class="compte-a-rebours" id="compte"></p>
+
+    <!-- Menu pour aller directement à un cadeau -->
+    <nav class="menu">
+      <a href="#tablette">📱 Tablette</a>
+      <a href="#casque">🎧 Casque Nothing</a>
+      <a href="#autres">🎮 Casque gaming</a>
+      <a href="#autres">🪒 Rasoir</a>
+    </nav>
   </header>
 
-  <!-- ===== Section tablettes ===== -->
-  <section class="section">
+  <!-- ===== 1) Tablette ===== -->
+  <section class="section" id="tablette">
+    <p class="numero">Cadeau n°1</p>
     <h2 class="titre-section">📱 Une tablette <span>— l'une ou l'autre, au choix</span></h2>
-    <div class="duo" id="tablettes"></div>
-
-    <h3 class="titre-compare">⚖️ Comparatif</h3>
-    <div class="tableau-conteneur">
-      <table id="comparatif">
-        <thead>
-          <tr><th></th><th>Xiaomi Pad 8</th><th>Honor MagicPad 4</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p class="verdict">
-      👉 <strong>En résumé :</strong> la Xiaomi est moins chère et a un clavier offert.
-      La Honor est plus puissante, plus fine et plus légère, avec un écran OLED plus grand et plus lumineux.
-    </p>
+    <div class="duo" id="zone-tablettes"></div>
+    <h3 class="titre-compare">⚖️ Comparatif des tablettes</h3>
+    <div class="tableau-conteneur"><table id="table-tablettes"></table></div>
+    <p class="verdict" id="resume-tablettes"></p>
   </section>
 
-  <!-- ===== Section autres cadeaux ===== -->
-  <section class="section">
-    <h2 class="titre-section">🎁 Mes autres envies</h2>
-    <div class="grille" id="liste"></div>
+  <!-- ===== 2) Casque Nothing ===== -->
+  <section class="section" id="casque">
+    <p class="numero">Cadeau n°2</p>
+    <h2 class="titre-section">🎧 Un casque Nothing <span>— l'un ou l'autre, au choix</span></h2>
+    <div class="duo" id="zone-casques"></div>
+    <h3 class="titre-compare">⚖️ Comparatif des casques</h3>
+    <div class="tableau-conteneur"><table id="table-casques"></table></div>
+    <p class="verdict" id="resume-casques"></p>
+  </section>
+
+  <!-- ===== 3) Les autres cadeaux ===== -->
+  <section class="section" id="autres">
+    <p class="numero">Cadeaux n°3 et n°4</p>
+    <h2 class="titre-section">⭐ Et aussi sur ma liste</h2>
+    <div id="zone-vedettes"></div>
   </section>
 
   <footer>
@@ -60,57 +69,79 @@
       img.replaceWith(span);
     }
 
-    // ---- Les deux tablettes ----
-    const zoneTablettes = document.getElementById("tablettes");
-    tablettes.forEach(function (t, i) {
-      let versionsHTML = "";
-      if (t.versions.length > 0) {
-        versionsHTML = "<ul class='versions'>" +
-          t.versions.map(function (v) { return "<li>" + v + "</li>"; }).join("") +
-          "</ul>";
-      }
-      zoneTablettes.innerHTML += `
-        <article class="carte">
-          <div class="image"><img src="${t.image}" alt="${t.nom}" onerror="imageCassee(this, '📱')"></div>
-          <div class="contenu">
-            <div class="haut"><h3>${t.nom}</h3><span class="prix">${t.prix}</span></div>
-            <p>${t.desc}</p>
-            ${versionsHTML}
-            <p class="bon-plan">💡 ${t.bonPlan}</p>
-            <div class="boutons">
-              <a class="bouton" href="${t.lien}" target="_blank" rel="noopener">Voir le cadeau →</a>
-              <a class="bouton secondaire" href="${t.fiche}" target="_blank" rel="noopener">Fiche technique</a>
+    // ---- Affiche deux produits côte à côte avec "OU" au milieu ----
+    function afficherDuo(idZone, produits, emoji) {
+      const zone = document.getElementById(idZone);
+      produits.forEach(function (p, i) {
+        let versionsHTML = "";
+        if (p.versions.length > 0) {
+          versionsHTML = "<ul class='versions'>" +
+            p.versions.map(function (v) { return "<li>" + v + "</li>"; }).join("") + "</ul>";
+        }
+        const bonPlanHTML = p.bonPlan ? `<p class="bon-plan">💡 ${p.bonPlan}</p>` : "";
+        const ficheHTML = p.fiche
+          ? `<a class="bouton secondaire" href="${p.fiche}" target="_blank" rel="noopener">Fiche technique</a>` : "";
+
+        zone.innerHTML += `
+          <article class="carte">
+            <div class="image"><img src="${p.image}" alt="${p.nom}" onerror="imageCassee(this, '${emoji}')"></div>
+            <div class="contenu">
+              <div class="haut"><h3>${p.nom}</h3><span class="prix">${p.prix}</span></div>
+              <p>${p.desc}</p>
+              ${versionsHTML}
+              <div class="pousse"></div>
+              ${bonPlanHTML}
+              <div class="boutons">
+                <a class="bouton" href="${p.lien}" target="_blank" rel="noopener">Voir le cadeau →</a>
+                ${ficheHTML}
+              </div>
             </div>
-          </div>
-        </article>`;
-      if (i === 0) zoneTablettes.innerHTML += `<div class="ou">OU</div>`;
-    });
+          </article>`;
+        if (i === 0) zone.innerHTML += `<div class="ou">OU</div>`;
+      });
+    }
 
-    // ---- Le tableau comparatif ----
-    const corps = document.querySelector("#comparatif tbody");
-    comparatif.forEach(function (ligne) {
-      const classe1 = ligne[3] === 1 ? "mieux" : "";
-      const classe2 = ligne[3] === 2 ? "mieux" : "";
-      corps.innerHTML += `
-        <tr>
-          <th>${ligne[0]}</th>
-          <td class="${classe1}">${ligne[1]}</td>
-          <td class="${classe2}">${ligne[2]}</td>
+    // ---- Affiche un tableau comparatif ----
+    function afficherComparatif(idTable, produits, lignes) {
+      let html = `<thead><tr><th></th><th>${produits[0].nom}</th><th>${produits[1].nom}</th></tr></thead><tbody>`;
+      lignes.forEach(function (l) {
+        html += `<tr>
+          <th>${l[0]}</th>
+          <td class="${l[3] === 1 ? "mieux" : ""}">${l[1]}</td>
+          <td class="${l[3] === 2 ? "mieux" : ""}">${l[2]}</td>
         </tr>`;
-    });
+      });
+      document.getElementById(idTable).innerHTML = html + "</tbody>";
+    }
 
-    // ---- Les autres cadeaux ----
-    const liste = document.getElementById("liste");
-    cadeaux.forEach(function (c) {
-      liste.innerHTML += `
-        <article class="carte">
-          <div class="image"><img src="${c.image}" alt="${c.nom}" onerror="imageCassee(this, '${c.emoji}')"></div>
-          <div class="contenu">
-            <h3>${c.nom}</h3>
-            <p>${c.desc}</p>
-            <div class="bas">
-              <span class="prix">${c.prix}</span>
-              <a class="bouton" href="${c.lien}" target="_blank" rel="noopener">Voir le cadeau →</a>
+    afficherDuo("zone-tablettes", tablettes, "📱");
+    afficherComparatif("table-tablettes", tablettes, comparatifTablettes);
+    document.getElementById("resume-tablettes").innerHTML = "👉 <strong>En résumé :</strong> " + resumeTablettes;
+
+    afficherDuo("zone-casques", casques, "🎧");
+    afficherComparatif("table-casques", casques, comparatifCasques);
+    document.getElementById("resume-casques").innerHTML = "👉 <strong>En résumé :</strong> " + resumeCasques;
+
+    // ---- Les cadeaux mis en avant (grandes cartes) ----
+    const zoneVedettes = document.getElementById("zone-vedettes");
+    vedettes.forEach(function (v, i) {
+      const points = v.points.map(function (p) { return "<li>" + p + "</li>"; }).join("");
+      const ancien = v.ancienPrix ? `<span class="ancien-prix">${v.ancienPrix}</span>` : "";
+      const bonPlanHTML = v.bonPlan ? `<p class="bon-plan">💡 ${v.bonPlan}</p>` : "";
+      const sens = i % 2 === 1 ? "inverse" : "";   // une carte sur deux : image à droite
+
+      zoneVedettes.innerHTML += `
+        <article class="vedette ${sens}">
+          <div class="vedette-image"><img src="${v.image}" alt="${v.nom}" onerror="imageCassee(this, '🎁')"></div>
+          <div class="vedette-contenu">
+            <span class="badge">${v.badge}</span>
+            <h3>${v.nom}</h3>
+            <p class="vedette-desc">${v.desc}</p>
+            <ul class="points">${points}</ul>
+            ${bonPlanHTML}
+            <div class="vedette-bas">
+              <div class="vedette-prix">${ancien}<span class="prix">${v.prix}</span></div>
+              <a class="bouton gros" href="${v.lien}" target="_blank" rel="noopener">Voir le cadeau →</a>
             </div>
           </div>
         </article>`;

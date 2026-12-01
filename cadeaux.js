@@ -6,7 +6,7 @@
 // et n'oublie pas la virgule entre deux blocs.
 
 
-// ---------- 1) LES DEUX TABLETTES (au choix) ----------
+// ---------- 1) TABLETTE : l'une ou l'autre ----------
 const tablettes = [
   {
     nom: "Xiaomi Pad 8",
@@ -35,55 +35,99 @@ const tablettes = [
   }
 ];
 
-// ---------- 2) LE COMPARATIF DES TABLETTES ----------
-// [ ce qu'on compare, Xiaomi, Honor, laquelle est la meilleure (1 = Xiaomi, 2 = Honor, 0 = égalité) ]
-const comparatif = [
-  ["Prix",           "499 €",                                  "dès 599,90 €",                               1],
-  ["Écran",          "11,2\" · 3200×2136 · 144 Hz",            "12,3\" OLED · 3000×1920 · 165 Hz",           2],
-  ["Luminosité max", "800 nits",                               "2 400 nits",                                 2],
-  ["Processeur",     "Snapdragon 8s Gen 4",                    "Snapdragon 8 Gen 5",                         2],
-  ["Mémoire",        "8 Go + 128 ou 256 Go",                   "8 à 16 Go + 256 ou 512 Go",                  2],
-  ["Batterie",       "9 200 mAh",                              "10 100 mAh",                                 2],
-  ["Charge rapide",  "45 W (chargeur non fourni)",             "66 W",                                       2],
-  ["Son",            "4 haut-parleurs Dolby Atmos",            "8 haut-parleurs, audio spatial",             2],
-  ["Poids",          "485 g",                                  "450 g",                                      2],
-  ["Épaisseur",      "5,75 mm",                                "4,8 mm",                                     2],
-  ["Bonus",          "Clavier offert + 70 € remboursés",       "Code −10 % (Black Friday)",                  1]
+// [ ce qu'on compare, tablette 1, tablette 2, la meilleure (1, 2, ou 0 = égalité) ]
+const comparatifTablettes = [
+  ["Prix",           "499 €",                             "dès 599,90 €",                       1],
+  ["Écran",          "11,2\" · 3200×2136 · 144 Hz",       "12,3\" OLED · 3000×1920 · 165 Hz",   2],
+  ["Luminosité max", "800 nits",                          "2 400 nits",                         2],
+  ["Processeur",     "Snapdragon 8s Gen 4",               "Snapdragon 8 Gen 5",                 2],
+  ["Mémoire",        "8 Go + 128 ou 256 Go",              "8 à 16 Go + 256 ou 512 Go",          2],
+  ["Batterie",       "9 200 mAh",                         "10 100 mAh",                         2],
+  ["Charge rapide",  "45 W (chargeur non fourni)",        "66 W",                               2],
+  ["Son",            "4 haut-parleurs Dolby Atmos",       "8 haut-parleurs, audio spatial",     2],
+  ["Poids",          "485 g",                             "450 g",                              2],
+  ["Épaisseur",      "5,75 mm",                           "4,8 mm",                             2],
+  ["Bonus",          "Clavier offert + 70 € remboursés",  "Code −10 % (Black Friday)",          1]
 ];
 
+const resumeTablettes = "La Xiaomi est moins chère et a un clavier offert. La Honor est plus puissante, " +
+  "plus fine et plus légère, avec un écran OLED plus grand et bien plus lumineux.";
 
-// ---------- 3) MES AUTRES CADEAUX ----------
-const cadeaux = [
+
+// ---------- 2) CASQUE NOTHING : l'un ou l'autre ----------
+const casques = [
   {
     nom: "Nothing Headphone (1)",
-    desc: "Casque sans fil. Couleur : noir (la photo montre le blanc).",
     prix: "179 €",
     image: "images/nothing-headphone-1.jpg",
     lien: "https://fr.nothing.tech/products/headphone-1?Couleur=Black",
-    emoji: "🎧"
+    fiche: "",
+    desc: "Couleur : noir (la photo montre le blanc). Son réglé par KEF.",
+    versions: [],
+    bonPlan: "En promo : 179 € au lieu de 199 €."
   },
   {
     nom: "Nothing Headphone (1) Pro",
-    desc: "La version Pro du casque. Couleur : noir.",
     prix: "349 €",
     image: "images/nothing-headphone-1-pro.jpg",
     lien: "https://fr.nothing.tech/products/headphone-1-pro?Color=Black",
-    emoji: "🎧"
-  },
+    fiche: "",
+    desc: "Couleur : noir. La version haut de gamme, avec bras en titane et étui rigide.",
+    versions: [],
+    bonPlan: ""
+  }
+];
+
+const comparatifCasques = [
+  ["Prix",                 "179 €",                    "349 €",                                       1],
+  ["Réduction de bruit",   "jusqu'à 42 dB",            "jusqu'à 46 dB",                               2],
+  ["Autonomie avec ANC",   "35 h",                     "30 h",                                        1],
+  ["Autonomie sans ANC",   "80 h",                     "68 h",                                        1],
+  ["Haut-parleurs",        "40 mm",                    "3 par côté (graves, médiums, aigus)",         2],
+  ["Micros",               "6",                        "10",                                          2],
+  ["Bluetooth",            "5.3",                      "6.1 + Auracast",                              2],
+  ["Audio spatial",        "—",                        "Oui, avec suivi de la tête",                  2],
+  ["Codec LDAC + filaire", "Oui (USB-C + jack)",       "Oui (USB-C + jack)",                          0],
+  ["Poids",                "329 g",                    "327 g",                                       0],
+  ["Son réglé par",        "KEF",                      "Metropolis Studios",                          0]
+];
+
+const resumeCasques = "Le Headphone (1) coûte deux fois moins cher et tient plus longtemps sur batterie. " +
+  "Le (1) Pro isole mieux du bruit, a un son plus détaillé, plus de micros et l'audio spatial.";
+
+
+// ---------- 3) LES AUTRES CADEAUX (mis en avant) ----------
+const vedettes = [
   {
     nom: "Logitech G PRO X3 LIGHTSPEED",
-    desc: "Casque gaming sans fil, LIGHTSPEED + Bluetooth. Couleur : noir.",
+    badge: "🎮 Gaming",
     prix: "259,99 €",
+    ancienPrix: "",
     image: "images/logitech-pro-x3.jpg",
     lien: "https://www.logitechg.com/fr-fr/shop/p/pro-x3-lightspeed.981-001740",
-    emoji: "🎮"
+    desc: "Casque gaming sans fil, couleur noir.",
+    points: [
+      "Jusqu'à 70 h d'autonomie",
+      "Haut-parleurs PRO-G GRAPHENE de 50 mm",
+      "Son surround 7.1, sans fil LIGHTSPEED + Bluetooth",
+      "Micro amovible avec réglages BLUE VO!CE"
+    ],
+    bonPlan: ""
   },
   {
     nom: "Philips OneBlade Pro 360",
-    desc: "Visage + corps (QP6652/30). Code CYBER10 : −10 % sur le site Philips.",
+    badge: "🪒 Visage + corps",
     prix: "69,99 €",
+    ancienPrix: "109,99 €",
     image: "images/philips-oneblade.jpg",
     lien: "https://www.philips.fr/c-p/QP6652_30/oneblade-pro-360-face-plus-body",
-    emoji: "🪒"
+    desc: "Référence QP6652/30. Taille, stylise et rase n'importe quelle longueur.",
+    points: [
+      "Sabot réglable : 20 hauteurs de coupe",
+      "Écran LED",
+      "S'utilise sur peau sèche ou mouillée",
+      "Avec socle de charge, étui et lame de rechange"
+    ],
+    bonPlan: "Code CYBER10 : −10 % en plus sur le site Philips."
   }
 ];
