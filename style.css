@@ -308,6 +308,44 @@ html { scroll-behavior: smooth; }
 .ancien-prix { text-decoration: line-through; color: #999; margin-right: 10px; }
 .bouton.gros { padding: 14px 24px; font-size: 1.05rem; }
 
+/* ---------- Vêtements ---------- */
+.intro-vetements { margin: -8px 0 20px; opacity: 0.85; }
+.marques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.marque {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px 24px;
+  border-radius: 20px;
+  text-decoration: none;
+  min-height: 230px;
+  box-shadow: 0 12px 30px #0007;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.marque:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 18px 40px #0009; }
+.logo { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+.marque-desc { flex: 1; font-size: 0.95rem; opacity: 0.85; }
+.marque-bouton {
+  align-self: flex-start;
+  font-weight: 800;
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+/* Couleurs de chaque marque */
+.marque.arte { background: #f4f1ea; color: #111; }
+.marque.arte .logo { font-family: Georgia, "Times New Roman", serif; letter-spacing: 1px; text-transform: uppercase; }
+.marque.arte .marque-bouton { background: #111; color: #fff; }
+.marque.wo { background: #14213d; color: #fff; }
+.marque.wo .logo { text-transform: uppercase; letter-spacing: 3px; font-size: 1.5rem; }
+.marque.wo .marque-bouton { background: #fff; color: #14213d; }
+.marque.kk { background: #b5172a; color: #fff; }
+.marque.kk .logo { font-style: italic; font-size: 2.1rem; }
+.marque.kk .marque-bouton { background: #f4c95d; color: #111; }
+
 /* ---------- Pied de page ---------- */
 footer {
   position: relative;

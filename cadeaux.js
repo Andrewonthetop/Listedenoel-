@@ -131,3 +131,26 @@ const vedettes = [
     bonPlan: "Code CYBER10 : −10 % en plus sur le site Philips."
   }
 ];
+
+
+// ---------- 4) DES VÊTEMENTS (au choix dans ces marques) ----------
+const marquesVetements = [
+  {
+    nom: "ARTE Antwerp",
+    style: "arte",
+    desc: "Marque streetwear d'Anvers (Belgique).",
+    lien: "https://fr.arte-antwerp.com"
+  },
+  {
+    nom: "Weekend Offender",
+    style: "wo",
+    desc: "Marque anglaise, style casual.",
+    lien: "https://weekendoffender.com"
+  },
+  {
+    nom: "Karl Kani",
+    style: "kk",
+    desc: "Le streetwear hip-hop de New York, depuis 1989 (sur Zalando).",
+    lien: "https://www.zalando.fr/vetements-homme/karl-kani"
+  }
+];

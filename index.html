@@ -6,7 +6,7 @@
   <title>Ma liste de Noël 🎄</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <!-- Flocons de neige (créés par le script en bas) -->
@@ -24,6 +24,7 @@
       <a href="#casque">🎧 Casque Nothing</a>
       <a href="#autres">🎮 Casque gaming</a>
       <a href="#autres">🪒 Rasoir</a>
+      <a href="#vetements">👕 Vêtements</a>
     </nav>
   </header>
 
@@ -54,12 +55,20 @@
     <div id="zone-vedettes"></div>
   </section>
 
+  <!-- ===== 4) Vêtements ===== -->
+  <section class="section" id="vetements">
+    <p class="numero">Cadeau n°5</p>
+    <h2 class="titre-section">👕 Des vêtements <span>— vous connaissez mes goûts 😉</span></h2>
+    <p class="intro-vetements">Vous pouvez prendre ce que vous voulez dans une de ces marques :</p>
+    <div class="marques" id="zone-marques"></div>
+  </section>
+
   <footer>
     <p>Fait avec ❤️ par Nolan · Joyeux Noël !</p>
     <p class="note">Prix relevés le 1er décembre 2026, ils peuvent changer.</p>
   </footer>
 
-  <script src="cadeaux.js?v=3"></script>
+  <script src="cadeaux.js?v=4"></script>
   <script>
     // Si une image ne charge pas, on affiche un emoji à la place
     function imageCassee(img, emoji) {
@@ -145,6 +154,17 @@
             </div>
           </div>
         </article>`;
+    });
+
+    // ---- Les marques de vêtements ----
+    const zoneMarques = document.getElementById("zone-marques");
+    marquesVetements.forEach(function (m) {
+      zoneMarques.innerHTML += `
+        <a class="marque ${m.style}" href="${m.lien}" target="_blank" rel="noopener">
+          <span class="logo">${m.nom}</span>
+          <span class="marque-desc">${m.desc}</span>
+          <span class="marque-bouton">Voir la boutique →</span>
+        </a>`;
     });
 
     // ---- Compte à rebours jusqu'à Noël ----
