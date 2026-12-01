@@ -7,7 +7,7 @@
   <title>Ma liste de Noël 🎄</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -65,9 +65,10 @@
     <section class="section" id="tablette">
       <p class="etiquette">Cadeau n°1</p>
       <h2 class="titre-section">📱 Une tablette</h2>
-      <p class="sous-titre">L'une <strong>ou</strong> l'autre, au choix</p>
-      <p class="glisser">👉 Glissez pour voir l'autre</p>
-      <div class="duo" id="zone-tablettes"></div>
+      <p class="sous-titre"><strong>Une seule</strong> parmi ces 4, au choix</p>
+      <p class="glisser">👉 Glissez pour voir les 4 tablettes</p>
+      <div class="duo quatre" id="zone-tablettes"></div>
+      <p class="petite-note">Prix conseillés : ils peuvent être plus bas sur le site du magasin.</p>
 
       <h3 class="titre-compare">⚖️ Le comparatif</h3>
       <table class="comparatif" id="table-tablettes"></table>
@@ -131,10 +132,16 @@
     <a href="#vetements"><span>👕</span>Habits</a>
   </nav>
 
-  <script src="cadeaux.js?v=5"></script>
+  <script src="cadeaux.js?v=6"></script>
   <script>
     // Si une image ne charge pas, on affiche un emoji à la place
     function imageCassee(img, emoji) {
+      // s'il y a une 2e image de secours, on l'essaie d'abord
+      if (img.dataset.secours) {
+        img.src = img.dataset.secours;
+        img.removeAttribute("data-secours");
+        return;
+      }
       const span = document.createElement("span");
       span.className = "emoji";
       span.textContent = emoji;
@@ -142,7 +149,7 @@
     }
 
     // ---------- Deux produits au choix (côte à côte, ou à glisser sur téléphone) ----------
-    function afficherDuo(idZone, produits, emoji) {
+    function afficherDuo(idZone, produits, emoji) {   // marche avec 2 produits ou plus
       const zone = document.getElementById(idZone);
       produits.forEach(function (p, i) {
         let versionsHTML = "";
@@ -157,7 +164,7 @@
         zone.innerHTML += `
           <article class="carte">
             <span class="choix">Choix ${i + 1}</span>
-            <div class="image"><img src="${p.image}" alt="${p.nom}" loading="lazy" onerror="imageCassee(this, '${emoji}')"></div>
+            <div class="image"><img src="${p.image}" ${p.imageSecours ? `data-secours="${p.imageSecours}"` : ""} alt="${p.nom}" loading="lazy" onerror="imageCassee(this, '${emoji}')"></div>
             <div class="contenu">
               <div class="haut"><h3>${p.nom}</h3><span class="prix">${p.prix}</span></div>
               <p>${p.desc}</p>
@@ -170,23 +177,26 @@
               </div>
             </div>
           </article>`;
-        if (i === 0) zone.innerHTML += `<div class="ou">OU</div>`;
+        if (produits.length === 2 && i === 0) zone.innerHTML += `<div class="ou">OU</div>`;
       });
     }
 
-    // ---------- Tableau comparatif ----------
+    // ---------- Tableau comparatif (2 produits ou plus) ----------
     // Sur téléphone, chaque ligne devient une petite carte (grâce au CSS et à data-produit)
     function afficherComparatif(idTable, produits, lignes) {
-      const n1 = produits[0].nom, n2 = produits[1].nom;
-      let html = `<thead><tr><th></th><th>${n1}</th><th>${n2}</th></tr></thead><tbody>`;
+      let html = "<thead><tr><th></th>";
+      produits.forEach(function (p) { html += "<th>" + p.nom + "</th>"; });
+      html += "</tr></thead><tbody>";
       lignes.forEach(function (l) {
-        html += `<tr>
-          <th>${l[0]}</th>
-          <td data-produit="${n1}" class="${l[3] === 1 ? "mieux" : ""}">${l[1]}</td>
-          <td data-produit="${n2}" class="${l[3] === 2 ? "mieux" : ""}">${l[2]}</td>
-        </tr>`;
+        html += "<tr><th>" + l[0] + "</th>";
+        l[1].forEach(function (valeur, i) {
+          const mieux = l[2].includes(i + 1) ? "mieux" : "";
+          html += `<td data-produit="${produits[i].nom}" class="${mieux}">${valeur}</td>`;
+        });
+        html += "</tr>";
       });
       document.getElementById(idTable).innerHTML = html + "</tbody>";
+      document.getElementById(idTable).classList.add("colonnes-" + produits.length);
     }
 
     afficherDuo("zone-tablettes", tablettes, "📱");

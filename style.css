@@ -380,6 +380,10 @@ main { position: relative; z-index: 3; }
 }
 .bouton.secondaire:hover { background: var(--vert); color: #fff; }
 
+/* 4 tablettes : grille de 2 × 2 sur ordinateur */
+.duo.quatre { grid-template-columns: 1fr 1fr; gap: 24px; }
+.petite-note { margin-top: 12px; font-size: 0.82rem; opacity: 0.7; text-align: center; }
+
 /* Le rond "OU" façon sucre d'orge */
 .ou {
   align-self: center;
@@ -418,11 +422,12 @@ main { position: relative; z-index: 3; }
   padding: 14px;
   font-size: 1rem;
 }
+.comparatif.colonnes-4 td, .comparatif.colonnes-4 thead th { font-size: 0.86rem; padding: 10px 8px; }
 .comparatif tbody th {
   text-align: left;
   padding: 11px 14px;
   background: #f3ecdd;
-  width: 22%;
+  width: 16%;
   font-size: 0.92rem;
 }
 .comparatif td {
@@ -675,7 +680,9 @@ footer { position: relative; z-index: 3; margin-top: 60px; }
     justify-content: center;
     gap: 3px;
   }
-  .comparatif td + td { border-left: 1px solid #e8e1d2; }
+  .comparatif td:nth-child(odd) { border-left: 1px solid #e8e1d2; }
+  .comparatif td:nth-child(n+4) { border-top: 1px solid #e8e1d2; }
+  .comparatif.colonnes-4 td { padding: 9px 10px; font-size: 0.86rem; }
   .comparatif td.mieux::after { font-size: 0.8rem; }
   .comparatif td::before {
     content: attr(data-produit);
