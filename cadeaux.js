@@ -10,6 +10,7 @@
 const tablettes = [
   {
     nom: "Xiaomi Pad 8",
+    court: "Pad 8",       // nom court pour la roulette
     prix: "dès 499 €",
     image: "images/xiaomi-pad-8.jpg",
     lien: "https://www.mi.com/fr/product/xiaomi-pad-8/buy/",
@@ -23,6 +24,7 @@ const tablettes = [
   },
   {
     nom: "Xiaomi Pad 8 Pro",
+    court: "Pad 8 Pro",       // nom court pour la roulette
     prix: "dès 649 €",
     image: "https://i05.appmifile.com/500_item_fr/12/02/2026/3462175cbea978baab07d8fb5c2feee9.png",
     imageSecours: "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-pad-8-pro/pc/b7b6475648c1d20e117ff53cf305c957.jpg",
@@ -38,6 +40,7 @@ const tablettes = [
   },
   {
     nom: "Redmi Pad 2 Pro",
+    court: "Redmi Pad 2 Pro",       // nom court pour la roulette
     prix: "dès 349 €",
     image: "https://i02.appmifile.com/mi-com-product/fly-birds/redmi-pad-2-pro/pc/852a711d074332810b7ac75e87121ab6.jpg",
     lien: "https://www.mi.com/fr/product/redmi-pad-2-pro/",
@@ -51,6 +54,7 @@ const tablettes = [
   },
   {
     nom: "Honor MagicPad 4",
+    court: "Honor",       // nom court pour la roulette
     prix: "dès 599,90 €",
     image: "images/honor-magicpad-4.jpg",
     lien: "https://www.honor.com/fr/tablets/honor-magicpad-4/buy/",

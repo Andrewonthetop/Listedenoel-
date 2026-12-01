@@ -7,7 +7,7 @@
   <title>Ma liste de Noël 🎄</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -69,6 +69,18 @@
       <p class="glisser">👉 Glissez pour voir les 4 tablettes</p>
       <div class="duo quatre" id="zone-tablettes"></div>
       <p class="petite-note">Prix conseillés : ils peuvent être plus bas sur le site du magasin.</p>
+
+      <!-- Roulette des tablettes -->
+      <div class="roulette-boite">
+        <h3 class="titre-roulette">🎰 Vous n'arrivez pas à choisir ?</h3>
+        <p class="sous-roulette">Faites tourner la roue, elle choisit pour vous !</p>
+        <div class="roulette">
+          <div class="fleche"></div>
+          <div class="roue" id="roue"></div>
+          <button class="bouton-roue" id="bouton-roue">TOURNER</button>
+        </div>
+        <div class="resultat" id="resultat"></div>
+      </div>
 
       <h3 class="titre-compare">⚖️ Le comparatif</h3>
       <table class="comparatif" id="table-tablettes"></table>
@@ -132,7 +144,7 @@
     <a href="#vetements"><span>👕</span>Habits</a>
   </nav>
 
-  <script src="cadeaux.js?v=6"></script>
+  <script src="cadeaux.js?v=7"></script>
   <script>
     // Si une image ne charge pas, on affiche un emoji à la place
     function imageCassee(img, emoji) {
@@ -206,6 +218,90 @@
     afficherDuo("zone-casques", casques, "🎧");
     afficherComparatif("table-casques", casques, comparatifCasques);
     document.getElementById("resume-casques").innerHTML = "👉 <strong>En résumé :</strong> " + resumeCasques;
+
+    // ---------- Roulette des tablettes ----------
+    const roue = document.getElementById("roue");
+    const boutonRoue = document.getElementById("bouton-roue");
+    const resultat = document.getElementById("resultat");
+    const couleursRoue = ["#d62839", "#1b4332", "#e0a800", "#14213d"];
+    const part = 360 / tablettes.length;          // taille d'une part en degrés (90° pour 4)
+    let rotation = 0;                             // rotation actuelle de la roue
+    let enTrain = false;
+
+    // Les couleurs des parts (conic-gradient = un "camembert" en CSS)
+    let degrade = [];
+    tablettes.forEach(function (t, i) {
+      degrade.push(couleursRoue[i % couleursRoue.length] + " " + (i * part) + "deg " + ((i + 1) * part) + "deg");
+    });
+    roue.style.background = "conic-gradient(" + degrade.join(", ") + ")";
+
+    // Les noms écrits sur chaque part
+    tablettes.forEach(function (t, i) {
+      const texte = document.createElement("span");
+      texte.className = "texte-part";
+      texte.innerHTML = "<b>" + t.court + "</b>";
+      // -90 car en CSS l'angle 0 est à droite, alors que la 1re part commence en haut
+      texte.style.transform = "rotate(" + (i * part + part / 2 - 90) + "deg)";
+      roue.appendChild(texte);
+    });
+
+    // Les petites lumières autour de la roue
+    for (let i = 0; i < 16; i++) {
+      const l = document.createElement("i");
+      l.className = "lumiere";
+      l.style.transform = "rotate(" + (i * 22.5) + "deg)";
+      l.style.animationDelay = (i % 2) * 0.4 + "s";
+      roue.parentElement.appendChild(l);
+    }
+
+    boutonRoue.addEventListener("click", function () {
+      if (enTrain) return;
+      enTrain = true;
+      resultat.classList.remove("visible");
+      document.querySelectorAll(".carte.gagnante").forEach(function (c) { c.classList.remove("gagnante"); });
+
+      // On tire la tablette gagnante au hasard
+      const gagnant = Math.floor(Math.random() * tablettes.length);
+      // Angle (dans la part gagnante) qui doit finir sous la flèche, en haut
+      const angleDansLaPart = gagnant * part + part * (0.2 + Math.random() * 0.6);
+      // On ajoute 6 tours complets pour le suspense
+      const tourActuel = rotation - (rotation % 360);
+      rotation = tourActuel + 360 * 6 + (360 - angleDansLaPart);
+      roue.style.transform = "rotate(" + rotation + "deg)";
+
+      setTimeout(function () {
+        const t = tablettes[gagnant];
+        resultat.innerHTML = `
+          <p>🎉 La roue a choisi :</p>
+          <strong>${t.nom}</strong>
+          <span>${t.prix}</span>
+          <button class="bouton" id="voir-gagnante">Voir cette tablette ↑</button>`;
+        resultat.classList.add("visible");
+        lancerConfettis();
+
+        const carte = document.querySelectorAll("#zone-tablettes .carte")[gagnant];
+        carte.classList.add("gagnante");
+        document.getElementById("voir-gagnante").addEventListener("click", function () {
+          carte.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+        });
+        enTrain = false;
+      }, 5200);   // même durée que l'animation en CSS
+    });
+
+    // Petite pluie de confettis
+    function lancerConfettis() {
+      const symboles = ["🎉", "✨", "🎁", "⭐", "❄", "🎊"];
+      for (let i = 0; i < 30; i++) {
+        const c = document.createElement("span");
+        c.className = "confetti";
+        c.textContent = symboles[i % symboles.length];
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.animationDuration = (1.8 + Math.random() * 1.5) + "s";
+        c.style.animationDelay = (Math.random() * 0.4) + "s";
+        document.body.appendChild(c);
+        setTimeout(function () { c.remove(); }, 4000);
+      }
+    }
 
     // ---------- Cadeaux mis en avant ----------
     const zoneVedettes = document.getElementById("zone-vedettes");

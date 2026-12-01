@@ -384,6 +384,148 @@ main { position: relative; z-index: 3; }
 .duo.quatre { grid-template-columns: 1fr 1fr; gap: 24px; }
 .petite-note { margin-top: 12px; font-size: 0.82rem; opacity: 0.7; text-align: center; }
 
+/* =========================================================
+   ROULETTE
+   ========================================================= */
+.roulette-boite {
+  margin: 40px auto 0;
+  max-width: 560px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 0%, #1d3a6b, #0a1a33 70%);
+  border: 2px solid var(--or);
+  border-radius: 28px;
+  padding: 28px 20px 30px;
+  box-shadow: 0 16px 40px #000a, inset 0 0 40px #f4c95d22;
+}
+.titre-roulette { font-size: 1.5rem; font-weight: 900; }
+.sous-roulette { opacity: 0.85; margin: 4px 0 22px; }
+
+.roulette {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+}
+/* Cercle doré autour de la roue */
+.roulette::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffe08a, #b8860b, #ffe08a);
+  box-shadow: 0 10px 30px #000a;
+}
+.roue {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  transition: transform 5.2s cubic-bezier(0.12, 0.8, 0.12, 1);
+  box-shadow: inset 0 0 0 6px #ffffff22, inset 0 0 30px #0006;
+}
+/* Chaque nom part du centre vers le bord, au milieu de sa part */
+.texte-part {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  height: 0;
+  transform-origin: 0 0;
+}
+.texte-part b {
+  display: block;
+  transform: translateY(-50%);
+  padding: 0 12px 0 52px;
+  text-align: center;
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.9rem;
+  line-height: 1.1;
+  text-shadow: 0 2px 4px #0009;
+}
+/* Flèche en haut */
+.fleche {
+  position: absolute;
+  z-index: 3;
+  top: -26px;
+  left: 50%;
+  margin-left: -18px;
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-top: 36px solid #fff;
+  filter: drop-shadow(0 3px 4px #0008);
+}
+/* Bouton au centre */
+.bouton-roue {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: radial-gradient(circle at 35% 30%, #ff5a6a, var(--rouge-fonce));
+  color: #fff;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px #000a;
+  transition: transform 0.15s;
+  animation: battre 1.6s ease-in-out infinite;
+}
+.bouton-roue:active { transform: scale(0.92); }
+@keyframes battre { 50% { box-shadow: 0 6px 16px #000a, 0 0 0 10px #ff5a6a33; } }
+/* Lumières autour */
+.lumiere {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: -9px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #fff8d6;
+  box-shadow: 0 0 8px 2px #ffe08a;
+  transform-origin: 4px 159px;
+  animation: clignoter 0.8s steps(1) infinite;
+}
+@keyframes clignoter { 50% { opacity: 0.25; } }
+
+/* Résultat */
+.resultat {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.5s;
+}
+.resultat.visible { max-height: 260px; opacity: 1; margin-top: 26px; }
+.resultat p { opacity: 0.85; }
+.resultat strong { display: block; font-size: 1.8rem; font-weight: 900; color: var(--or); margin: 4px 0; }
+.resultat span { display: block; margin-bottom: 14px; font-weight: 700; }
+
+/* La carte gagnante brille */
+.carte.gagnante { box-shadow: 0 0 0 4px var(--or), 0 0 40px 6px #f4c95d88; }
+
+/* Confettis */
+.confetti {
+  position: fixed;
+  z-index: 200;
+  top: -40px;
+  font-size: 26px;
+  pointer-events: none;
+  animation: confettis linear forwards;
+}
+@keyframes confettis {
+  to { transform: translateY(110vh) rotate(540deg); }
+}
+
 /* Le rond "OU" façon sucre d'orge */
 .ou {
   align-self: center;
@@ -707,6 +849,12 @@ footer { position: relative; z-index: 3; margin-top: 60px; }
   .marques { grid-template-columns: 1fr; gap: 14px; }
   .marque { min-height: 0; padding: 22px; }
   .marque-bouton { align-self: stretch; text-align: center; }
+
+  /* --- Roulette --- */
+  .roulette-boite { margin-top: 30px; padding: 24px 14px 26px; }
+  .roulette { width: 270px; height: 270px; }
+  .lumiere { transform-origin: 4px 144px; }
+  .texte-part b { font-size: 0.8rem; padding-left: 50px; }
 
   /* --- Barre de navigation en bas --- */
   body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
