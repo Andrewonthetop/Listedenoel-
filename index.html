@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma liste de Noël 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Flocons de neige (créés par le script en bas) -->
+  <div id="neige"></div>
+
+  <header>
+    <p class="petit-titre">🎅 Noël 2026</p>
+    <h1>Ma liste de Noël</h1>
+    <p class="intro">Voici les cadeaux qui me feraient plaisir. Clique sur un bouton pour aller sur le site du cadeau !</p>
+    <p class="compte-a-rebours" id="compte"></p>
+  </header>
+
+  <!-- ===== Section tablettes ===== -->
+  <section class="section">
+    <h2 class="titre-section">📱 Une tablette <span>— l'une ou l'autre, au choix</span></h2>
+    <div class="duo" id="tablettes"></div>
+
+    <h3 class="titre-compare">⚖️ Comparatif</h3>
+    <div class="tableau-conteneur">
+      <table id="comparatif">
+        <thead>
+          <tr><th></th><th>Xiaomi Pad 8</th><th>Honor MagicPad 4</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="verdict">
+      👉 <strong>En résumé :</strong> la Xiaomi est moins chère et a un clavier offert.
+      La Honor est plus puissante, plus fine et plus légère, avec un écran OLED plus grand et plus lumineux.
+    </p>
+  </section>
+
+  <!-- ===== Section autres cadeaux ===== -->
+  <section class="section">
+    <h2 class="titre-section">🎁 Mes autres envies</h2>
+    <div class="grille" id="liste"></div>
+  </section>
+
+  <footer>
+    <p>Fait avec ❤️ par Nolan · Joyeux Noël !</p>
+    <p class="note">Prix relevés le 1er décembre 2026, ils peuvent changer.</p>
+  </footer>
+
+  <script src="cadeaux.js"></script>
+  <script>
+    // Si une image ne charge pas, on affiche un emoji à la place
+    function imageCassee(img, emoji) {
+      const span = document.createElement("span");
+      span.className = "emoji";
+      span.textContent = emoji;
+      img.replaceWith(span);
+    }
+
+    // ---- Les deux tablettes ----
+    const zoneTablettes = document.getElementById("tablettes");
+    tablettes.forEach(function (t, i) {
+      let versionsHTML = "";
+      if (t.versions.length > 0) {
+        versionsHTML = "<ul class='versions'>" +
+          t.versions.map(function (v) { return "<li>" + v + "</li>"; }).join("") +
+          "</ul>";
+      }
+      zoneTablettes.innerHTML += `
+        <article class="carte">
+          <div class="image"><img src="${t.image}" alt="${t.nom}" onerror="imageCassee(this, '📱')"></div>
+          <div class="contenu">
+            <div class="haut"><h3>${t.nom}</h3><span class="prix">${t.prix}</span></div>
+            <p>${t.desc}</p>
+            ${versionsHTML}
+            <p class="bon-plan">💡 ${t.bonPlan}</p>
+            <div class="boutons">
+              <a class="bouton" href="${t.lien}" target="_blank" rel="noopener">Voir le cadeau →</a>
+              <a class="bouton secondaire" href="${t.fiche}" target="_blank" rel="noopener">Fiche technique</a>
+            </div>
+          </div>
+        </article>`;
+      if (i === 0) zoneTablettes.innerHTML += `<div class="ou">OU</div>`;
+    });
+
+    // ---- Le tableau comparatif ----
+    const corps = document.querySelector("#comparatif tbody");
+    comparatif.forEach(function (ligne) {
+      const classe1 = ligne[3] === 1 ? "mieux" : "";
+      const classe2 = ligne[3] === 2 ? "mieux" : "";
+      corps.innerHTML += `
+        <tr>
+          <th>${ligne[0]}</th>
+          <td class="${classe1}">${ligne[1]}</td>
+          <td class="${classe2}">${ligne[2]}</td>
+        </tr>`;
+    });
+
+    // ---- Les autres cadeaux ----
+    const liste = document.getElementById("liste");
+    cadeaux.forEach(function (c) {
+      liste.innerHTML += `
+        <article class="carte">
+          <div class="image"><img src="${c.image}" alt="${c.nom}" onerror="imageCassee(this, '${c.emoji}')"></div>
+          <div class="contenu">
+            <h3>${c.nom}</h3>
+            <p>${c.desc}</p>
+            <div class="bas">
+              <span class="prix">${c.prix}</span>
+              <a class="bouton" href="${c.lien}" target="_blank" rel="noopener">Voir le cadeau →</a>
+            </div>
+          </div>
+        </article>`;
+    });
+
+    // ---- Compte à rebours jusqu'à Noël ----
+    const maintenant = new Date();
+    let noel = new Date(maintenant.getFullYear(), 11, 25);
+    if (maintenant > noel) noel = new Date(maintenant.getFullYear() + 1, 11, 25);
+    const jours = Math.ceil((noel - maintenant) / (1000 * 60 * 60 * 24));
+    document.getElementById("compte").textContent =
+      jours === 0 ? "🎁 C'est Noël !" : "⏳ Plus que " + jours + " jours avant Noël";
+
+    // ---- Neige ----
+    const neige = document.getElementById("neige");
+    for (let i = 0; i < 40; i++) {
+      const flocon = document.createElement("span");
+      flocon.textContent = "❄";
+      flocon.style.left = Math.random() * 100 + "vw";
+      flocon.style.fontSize = (8 + Math.random() * 14) + "px";
+      flocon.style.animationDuration = (6 + Math.random() * 10) + "s";
+      flocon.style.animationDelay = (-Math.random() * 16) + "s";
+      neige.appendChild(flocon);
+    }
+  </script>
+</body>
+</html>
