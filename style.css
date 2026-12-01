@@ -1,100 +1,328 @@
+/* =========================================================
+   MA LISTE DE NOËL — le design
+   ========================================================= */
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { background: #06140e; }
+:root {
+  --rouge: #d62839;
+  --rouge-fonce: #a4161a;
+  --or: #f4c95d;
+  --vert: #1b4332;
+  --vert-nuit: #0b2218;
+  --creme: #fffaf0;
+  --nuit: #0a1a33;
+}
+
+html { background: var(--vert-nuit); scroll-behavior: smooth; }
 
 body {
-  font-family: "Nunito", sans-serif;
-  background: radial-gradient(ellipse at top, #1b4332 0%, #0b2218 60%, #06140e 100%);
-  background-attachment: fixed;
+  font-family: "Nunito", system-ui, sans-serif;
   color: #fdf6e3;
   min-height: 100vh;
   overflow-x: hidden;
+  /* fond vert sapin avec de petits points de neige */
+  background:
+    radial-gradient(circle at 20% 30%, #ffffff0d 1.5px, transparent 2px) 0 0 / 46px 46px,
+    radial-gradient(circle at 70% 80%, #ffffff09 1px, transparent 1.5px) 0 0 / 31px 31px,
+    linear-gradient(180deg, #0b2218 0%, #0e2b1f 50%, #0b2218 100%);
 }
 
-/* ---------- Neige ---------- */
-#neige { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+/* ---------- Neige qui tombe ---------- */
+#neige { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
 #neige span {
   position: absolute;
   top: -20px;
-  color: #ffffffcc;
+  color: #fff;
   animation: tomber linear infinite;
+  text-shadow: 0 0 6px #ffffffaa;
 }
 @keyframes tomber {
-  to { transform: translateY(110vh) rotate(360deg); }
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(25px, 55vh) rotate(180deg); }
+  100% { transform: translate(-10px, 110vh) rotate(360deg); }
 }
 
-/* ---------- En-tête ---------- */
-header {
+/* =========================================================
+   EN-TÊTE : ciel de nuit
+   ========================================================= */
+.ciel {
   position: relative;
-  z-index: 1;
+  overflow: hidden;
   text-align: center;
-  padding: 70px 20px 30px;
+  background: radial-gradient(ellipse at 50% 0%, #1d3a6b 0%, #0f2448 45%, #0a1a33 75%, #0b2218 100%);
+  padding-bottom: 150px;
 }
+
+/* Guirlande lumineuse */
+.guirlande {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 10px;
+  height: 46px;
+  border-top: 3px solid #1c1c1c;
+}
+.guirlande span {
+  position: relative;
+  width: 13px;
+  height: 20px;
+  margin-top: 8px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--c);
+  box-shadow: 0 0 14px 3px var(--c);
+  animation: briller 1.5s ease-in-out infinite alternate;
+}
+.guirlande span:nth-child(even) { margin-top: 16px; }
+.guirlande span::before {           /* le petit culot de l'ampoule */
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 3px;
+  width: 7px;
+  height: 6px;
+  background: #444;
+  border-radius: 2px;
+}
+@keyframes briller {
+  from { opacity: 1; filter: brightness(1.2); }
+  to   { opacity: 0.35; box-shadow: 0 0 4px 1px var(--c); }
+}
+
+/* Étoiles */
+.etoiles { position: absolute; inset: 0; z-index: 1; }
+.etoiles span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  animation: scintiller 3s ease-in-out infinite;
+}
+.etoiles span:nth-child(5n) { width: 3px; height: 3px; box-shadow: 0 0 6px #fff; }
+@keyframes scintiller { 50% { opacity: 0.2; } }
+
+/* Lune */
+.lune {
+  position: absolute;
+  z-index: 1;
+  top: 70px;
+  right: 8%;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbe8, #f3e3a6);
+  box-shadow: 0 0 40px 12px #fff5c855, 0 0 120px 40px #fff5c822;
+}
+
+/* Traîneau du Père Noël qui passe dans le ciel */
+.traineau {
+  position: absolute;
+  z-index: 2;
+  top: 120px;
+  left: 100%;
+  font-size: 30px;
+  white-space: nowrap;
+  animation: voler 22s linear infinite;
+  filter: drop-shadow(0 0 6px #ffffff66);
+}
+@keyframes voler {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(-60vw, -40px); }
+  100% { transform: translate(calc(-100vw - 200px), 10px); }
+}
+
+.entete-contenu { position: relative; z-index: 3; padding: 40px 20px 0; }
+
 .petit-titre {
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   text-transform: uppercase;
   font-size: 0.85rem;
-  color: #f4c95d;
+  font-weight: 800;
+  color: var(--or);
 }
 h1 {
   font-family: "Mountains of Christmas", cursive;
-  font-size: clamp(3rem, 9vw, 5.5rem);
+  font-size: clamp(3.2rem, 11vw, 6.5rem);
+  line-height: 1;
   color: #fff;
-  text-shadow: 0 0 25px #e6394680, 0 4px 0 #b5172a;
-  margin: 10px 0;
+  margin: 14px 0 16px;
+  text-shadow: 0 0 30px #ff4d6d88, 0 5px 0 var(--rouge-fonce), 0 8px 20px #000a;
 }
-.intro { max-width: 520px; margin: 0 auto; opacity: 0.85; }
-.compte-a-rebours {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 8px 18px;
-  border: 1px solid #f4c95d66;
-  border-radius: 999px;
-  color: #f4c95d;
-  font-weight: 700;
-}
+h1 span { color: var(--or); font-size: 0.7em; }
+.intro { max-width: 520px; margin: 0 auto; opacity: 0.9; line-height: 1.5; }
 
-/* ---------- Sections ---------- */
-.section {
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 30px 20px;
+/* Compte à rebours */
+.compte {
+  display: inline-flex;
+  gap: 10px;
+  margin-top: 26px;
 }
-.titre-section {
-  font-size: 1.7rem;
-  margin-bottom: 22px;
-  color: #fff;
-}
-.titre-section span { font-weight: 400; font-size: 1.1rem; color: #f4c95d; }
-
-/* ---------- Cartes ---------- */
-.carte {
-  background: #fffaf0;
-  color: #2b2b2b;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px #0006;
+.compte div {
+  min-width: 72px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: #ffffff12;
+  border: 1px solid #f4c95d55;
+  backdrop-filter: blur(4px);
   display: flex;
   flex-direction: column;
-  border-top: 6px solid #d62839;
-  transition: transform 0.2s, box-shadow 0.2s;
 }
-.carte:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 40px #0008;
+.compte strong { font-size: 1.8rem; font-weight: 900; color: var(--or); line-height: 1.1; }
+.compte span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; }
+
+/* Menu ordinateur */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  background: #ffffff14;
+  border: 1px solid #ffffff30;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  transition: background 0.2s, transform 0.2s;
+}
+.menu a:hover { background: var(--rouge); transform: translateY(-2px); }
+
+/* Forêt en bas du ciel */
+.foret {
+  position: absolute;
+  z-index: 2;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 170px;
 }
 
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+main { position: relative; z-index: 3; }
+
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  scroll-margin-top: 10px;
+}
+
+/* Étiquette cadeau "Cadeau n°1" */
+.etiquette {
+  position: relative;
+  display: inline-block;
+  background: var(--or);
+  color: #3b2a00;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 0.78rem;
+  padding: 6px 14px 6px 26px;
+  border-radius: 4px 12px 12px 4px;
+  transform: rotate(-3deg);
+  box-shadow: 0 4px 10px #0006;
+  margin-bottom: 14px;
+}
+.etiquette::before {           /* le petit trou de l'étiquette */
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--vert-nuit);
+}
+
+.titre-section {
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 3px 12px #0008;
+}
+.sous-titre { margin: 6px 0 24px; color: var(--or); font-size: 1.05rem; }
+.sous-titre strong { color: #fff; }
+.glisser { display: none; }
+
+.separateur {
+  text-align: center;
+  color: var(--or);
+  letter-spacing: 14px;
+  font-size: 1.1rem;
+  opacity: 0.7;
+  padding: 10px 0;
+}
+
+/* =========================================================
+   CARTES (tablettes et casques)
+   ========================================================= */
+.duo {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.carte {
+  position: relative;
+  background: var(--creme);
+  color: #2b2b2b;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px #0008;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.carte:hover { transform: translateY(-6px); box-shadow: 0 20px 44px #000a; }
+
+/* Bande "sucre d'orge" en haut de la carte */
+.carte::before {
+  content: "";
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--rouge) 0 12px, #fff 12px 24px);
+}
+
+/* Ruban rouge sur l'image + nœud */
 .image {
-  height: 240px;
+  position: relative;
+  height: 250px;
   background: #f2f2f2;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+.image::after {
+  content: "🎀";
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-size: 30px;
+  filter: drop-shadow(0 2px 3px #0004);
+}
 .image img { width: 100%; height: 100%; object-fit: contain; }
 .emoji { font-size: 5rem; }
+
+.choix {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: 12px;
+  background: var(--vert);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
 
 .contenu {
   padding: 18px;
@@ -104,192 +332,186 @@ h1 {
   flex: 1;
 }
 .haut { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.carte h3 { font-size: 1.2rem; }
+.carte h3 { font-size: 1.25rem; font-weight: 900; }
 .contenu p { font-size: 0.95rem; color: #555; }
-.grille .contenu p { flex: 1; }
+.pousse { flex: 1; }
+.prix { font-weight: 900; color: var(--vert); font-size: 1.2rem; white-space: nowrap; }
 
-.prix { font-weight: 800; color: #1b4332; font-size: 1.15rem; white-space: nowrap; }
-
-.bas { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
-
-.bouton {
-  display: inline-block;
-  background: #d62839;
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-  padding: 10px 16px;
-  border-radius: 10px;
-  transition: background 0.2s;
-  text-align: center;
-}
-.bouton:hover { background: #a4161a; }
-.bouton.secondaire { background: transparent; color: #1b4332; border: 2px solid #1b4332; }
-.bouton.secondaire:hover { background: #1b4332; color: #fff; }
-
-/* ---------- Tablettes ---------- */
-.duo {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 20px;
-  align-items: stretch;
-}
-.ou {
-  align-self: center;
-  background: #f4c95d;
-  color: #0b2218;
-  font-weight: 800;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 0 6px #f4c95d33;
-}
-.versions {
-  list-style: none;
-  display: grid;
-  gap: 6px;
-}
+.versions { list-style: none; display: grid; gap: 6px; }
 .versions li {
   background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 7px 10px;
+  border: 1px solid #e3dccb;
+  border-radius: 10px;
+  padding: 8px 12px;
   font-size: 0.9rem;
+  font-weight: 700;
 }
+.versions li::before { content: "◆ "; color: var(--rouge); }
+
 .bon-plan {
   background: #fff4d6;
   border-left: 4px solid #e0a800;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.88rem !important;
 }
-.pousse { flex: 1; }
+
 .boutons { display: flex; gap: 10px; flex-wrap: wrap; }
 
-/* ---------- Comparatif ---------- */
-.titre-compare { margin: 40px 0 14px; font-size: 1.3rem; }
-.tableau-conteneur { overflow-x: auto; border-radius: 14px; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #fffaf0;
-  color: #2b2b2b;
-  min-width: 560px;
+.bouton {
+  display: inline-block;
+  background: linear-gradient(180deg, #e63946, var(--rouge-fonce));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  padding: 11px 18px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 0 #6d0f12, 0 6px 14px #a4161a55;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
-thead th { background: #d62839; color: #fff; padding: 12px; font-size: 1rem; }
-tbody th {
+.bouton:hover { transform: translateY(-2px); }
+.bouton:active { transform: translateY(3px); box-shadow: 0 1px 0 #6d0f12; }
+.bouton.secondaire {
+  background: transparent;
+  color: var(--vert);
+  border: 2px solid var(--vert);
+  box-shadow: none;
+}
+.bouton.secondaire:hover { background: var(--vert); color: #fff; }
+
+/* Le rond "OU" façon sucre d'orge */
+.ou {
+  align-self: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: var(--rouge-fonce);
+  background:
+    radial-gradient(circle, #fff 0 25px, transparent 26px),
+    repeating-conic-gradient(var(--rouge) 0 20deg, #fff 20deg 40deg);
+  box-shadow: 0 0 0 4px #ffffff22, 0 8px 18px #0008;
+}
+
+/* =========================================================
+   COMPARATIF
+   ========================================================= */
+.titre-compare { margin: 44px 0 14px; font-size: 1.35rem; font-weight: 900; }
+
+.comparatif {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--creme);
+  color: #2b2b2b;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px #0007;
+}
+.comparatif thead th {
+  background: linear-gradient(180deg, #e63946, var(--rouge-fonce));
+  color: #fff;
+  padding: 14px;
+  font-size: 1rem;
+}
+.comparatif tbody th {
   text-align: left;
-  padding: 10px 14px;
+  padding: 11px 14px;
   background: #f3ecdd;
   width: 22%;
   font-size: 0.92rem;
 }
-td { padding: 10px 14px; border-top: 1px solid #e8e1d2; font-size: 0.92rem; text-align: center; }
-td.mieux { background: #dff3e4; color: #1b4332; font-weight: 700; }
-td.mieux::after { content: " ✓"; color: #2d8a4e; }
+.comparatif td {
+  padding: 11px 14px;
+  border-top: 1px solid #e8e1d2;
+  font-size: 0.92rem;
+  text-align: center;
+}
+.comparatif td.mieux { background: #dff3e4; color: var(--vert); font-weight: 800; }
+.comparatif td.mieux::after { content: " ✓"; color: #2d8a4e; }
+
 .verdict {
   margin-top: 16px;
-  background: #ffffff14;
-  border: 1px solid #ffffff2a;
-  padding: 14px 16px;
-  border-radius: 12px;
-  line-height: 1.5;
+  background: #ffffff12;
+  border: 1px solid #f4c95d44;
+  padding: 16px 18px;
+  border-radius: 14px;
+  line-height: 1.55;
 }
 
-/* ---------- Autres cadeaux ---------- */
-.grille {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 24px;
-}
-
-/* ---------- Menu ---------- */
-html { scroll-behavior: smooth; }
-.menu {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 26px;
-}
-.menu a {
-  color: #fff;
-  text-decoration: none;
-  background: #ffffff14;
-  border: 1px solid #ffffff30;
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-weight: 700;
-  transition: background 0.2s, transform 0.2s;
-}
-.menu a:hover { background: #d62839; transform: translateY(-2px); }
-
-.numero {
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 0.78rem;
-  color: #f4c95d;
-  font-weight: 800;
-  margin-bottom: 4px;
-}
-.section + .section { border-top: 1px dashed #ffffff22; margin-top: 30px; padding-top: 50px; }
-
-/* ---------- Cadeaux mis en avant ---------- */
-#zone-vedettes { display: grid; gap: 30px; }
+/* =========================================================
+   CADEAUX MIS EN AVANT
+   ========================================================= */
+#zone-vedettes { display: grid; gap: 34px; margin-top: 10px; }
 .vedette {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1.15fr;
-  background: #fffaf0;
+  background: var(--creme);
   color: #2b2b2b;
-  border-radius: 22px;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 14px 40px #0007;
-  border: 3px solid #f4c95d;
-  transition: transform 0.2s;
+  box-shadow: 0 16px 44px #0009, 0 0 0 3px var(--or);
+  transition: transform 0.25s;
 }
 .vedette:hover { transform: translateY(-5px); }
-.vedette.inverse .vedette-image { order: 2; }
+/* Ruban cadeau en croix sur l'image */
 .vedette-image {
+  position: relative;
   background: #f2f2f2;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 340px;
 }
-.vedette-image img { width: 100%; height: 100%; max-height: 420px; object-fit: contain; }
-.vedette-contenu {
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.vedette-image::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18px;
+  width: 16px;
+  background: linear-gradient(90deg, var(--rouge-fonce), var(--rouge), var(--rouge-fonce));
+  opacity: 0.9;
 }
+.vedette-image::after {
+  content: "🎀";
+  position: absolute;
+  top: 10px;
+  left: 6px;
+  font-size: 38px;
+}
+.vedette.inverse .vedette-image { order: 2; }
+.vedette-image img { width: 100%; height: 100%; max-height: 420px; object-fit: contain; }
+.vedette-contenu { padding: 30px; display: flex; flex-direction: column; gap: 12px; }
 .badge {
   align-self: flex-start;
-  background: #1b4332;
+  background: var(--vert);
   color: #fff;
   font-weight: 800;
   font-size: 0.8rem;
   padding: 5px 12px;
   border-radius: 999px;
 }
-.vedette h3 { font-size: 1.7rem; line-height: 1.15; }
+.vedette h3 { font-size: 1.75rem; font-weight: 900; line-height: 1.15; }
 .vedette-desc { color: #555; }
-.points { list-style: none; display: grid; gap: 8px; }
-.points li { padding-left: 28px; position: relative; }
+.points { list-style: none; display: grid; gap: 9px; }
+.points li { padding-left: 30px; position: relative; }
 .points li::before {
   content: "✓";
   position: absolute;
   left: 0;
   top: 0;
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
   background: #dff3e4;
   color: #2d8a4e;
-  font-weight: 800;
+  font-weight: 900;
   font-size: 0.8rem;
   display: flex;
   align-items: center;
@@ -304,38 +526,43 @@ html { scroll-behavior: smooth; }
   flex-wrap: wrap;
   padding-top: 8px;
 }
-.vedette-prix .prix { font-size: 1.8rem; }
+.vedette-prix .prix { font-size: 1.9rem; }
 .ancien-prix { text-decoration: line-through; color: #999; margin-right: 10px; }
 .bouton.gros { padding: 14px 24px; font-size: 1.05rem; }
 
-/* ---------- Vêtements ---------- */
-.intro-vetements { margin: -8px 0 20px; opacity: 0.85; }
+/* =========================================================
+   VÊTEMENTS
+   ========================================================= */
 .marques {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
 }
 .marque {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 30px 24px;
-  border-radius: 20px;
+  border-radius: 22px;
   text-decoration: none;
   min-height: 230px;
   box-shadow: 0 12px 30px #0007;
   transition: transform 0.2s, box-shadow 0.2s;
 }
-.marque:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 18px 40px #0009; }
-.logo { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
-.marque-desc { flex: 1; font-size: 0.95rem; opacity: 0.85; }
-.marque-bouton {
-  align-self: flex-start;
-  font-weight: 800;
-  padding: 10px 16px;
-  border-radius: 10px;
+.marque::after {                 /* petite étoile en fond */
+  content: "✦";
+  position: absolute;
+  right: -10px;
+  bottom: -40px;
+  font-size: 150px;
+  opacity: 0.07;
 }
-/* Couleurs de chaque marque */
+.marque:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: 0 18px 40px #0009; }
+.logo { font-size: 1.9rem; font-weight: 900; line-height: 1.1; }
+.marque-desc { flex: 1; font-size: 0.95rem; opacity: 0.85; }
+.marque-bouton { align-self: flex-start; font-weight: 800; padding: 10px 16px; border-radius: 10px; }
 .marque.arte { background: #f4f1ea; color: #111; }
 .marque.arte .logo { font-family: Georgia, "Times New Roman", serif; letter-spacing: 1px; text-transform: uppercase; }
 .marque.arte .marque-bouton { background: #111; color: #fff; }
@@ -344,25 +571,180 @@ html { scroll-behavior: smooth; }
 .marque.wo .marque-bouton { background: #fff; color: #14213d; }
 .marque.kk { background: #b5172a; color: #fff; }
 .marque.kk .logo { font-style: italic; font-size: 2.1rem; }
-.marque.kk .marque-bouton { background: #f4c95d; color: #111; }
+.marque.kk .marque-bouton { background: var(--or); color: #111; }
 
-/* ---------- Pied de page ---------- */
-footer {
-  position: relative;
-  z-index: 1;
+/* =========================================================
+   PIED DE PAGE : sol enneigé
+   ========================================================= */
+footer { position: relative; z-index: 3; margin-top: 60px; }
+.sol { display: block; width: 100%; height: 90px; }
+.pied {
+  background: #eef4f8;
+  color: #1b3a4b;
   text-align: center;
-  padding: 50px 20px 30px;
-  opacity: 0.75;
-  font-size: 0.9rem;
+  padding: 0 20px 40px;
+  margin-top: -1px;
 }
-footer .note { font-size: 0.78rem; margin-top: 6px; opacity: 0.8; }
+.bonhomme { font-size: 2.6rem; margin-bottom: 8px; }
+.pied .note { font-size: 0.8rem; opacity: 0.7; margin-top: 6px; }
 
-/* ---------- Téléphone ---------- */
+/* Barre du téléphone : cachée sur ordinateur */
+.barre-mobile { display: none; }
+
+/* =========================================================
+   FORMAT TÉLÉPHONE
+   ========================================================= */
 @media (max-width: 760px) {
-  .duo { grid-template-columns: 1fr; }
-  .ou { justify-self: center; }
-  .vedette { grid-template-columns: 1fr; }
+
+  /* --- En-tête plus compact --- */
+  .ciel { padding-bottom: 110px; }
+  .entete-contenu { padding-top: 24px; }
+  .lune { top: 58px; right: 14px; width: 46px; height: 46px; }
+  .traineau { top: 70px; font-size: 22px; }
+  .intro { font-size: 0.95rem; }
+  .compte { gap: 6px; }
+  .compte div { min-width: 64px; padding: 8px 4px; }
+  .compte strong { font-size: 1.45rem; }
+  .menu { display: none; }               /* remplacé par la barre du bas */
+  .foret { height: 110px; }
+
+  .section { padding: 28px 16px; scroll-margin-top: 0; }
+  .sous-titre { margin-bottom: 6px; }
+
+  /* --- Les 2 choix : on glisse de l'un à l'autre --- */
+  .glisser {
+    display: block;
+    font-size: 0.85rem;
+    opacity: 0.75;
+    margin-bottom: 12px;
+    animation: pousser 1.6s ease-in-out infinite;
+  }
+  @keyframes pousser { 50% { transform: translateX(6px); } }
+
+  .duo {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -16px;
+    padding: 8px 16px 18px;
+    scrollbar-width: none;
+    align-items: flex-start;
+  }
+  .duo::-webkit-scrollbar { display: none; }
+  .duo .carte {
+    flex: 0 0 86%;
+    scroll-snap-align: center;
+  }
+  .carte:hover, .vedette:hover { transform: none; }
+  .ou { display: none; }
+  .image { height: 210px; }
+  .contenu { padding: 16px; }
+  .boutons .bouton { flex: 1; }
+
+  /* --- Comparatif : chaque ligne devient une petite carte --- */
+  .titre-compare { margin-top: 26px; }
+  .comparatif, .comparatif tbody, .comparatif tr, .comparatif th, .comparatif td { display: block; }
+  .comparatif { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
+  .comparatif thead { display: none; }
+  .comparatif tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--creme);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    box-shadow: 0 6px 16px #0006;
+  }
+  .comparatif tbody th {
+    grid-column: 1 / -1;
+    width: auto;
+    background: linear-gradient(90deg, #e63946, var(--rouge-fonce));
+    color: #fff;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .comparatif td {
+    border-top: none;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+  .comparatif td + td { border-left: 1px solid #e8e1d2; }
+  .comparatif td.mieux::after { font-size: 0.8rem; }
+  .comparatif td::before {
+    content: attr(data-produit);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #8a8170;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* --- Cadeaux mis en avant --- */
+  .vedette { grid-template-columns: 1fr; border-radius: 20px; }
   .vedette.inverse .vedette-image { order: 0; }
-  .vedette-image { min-height: 240px; }
-  .vedette-contenu { padding: 22px; }
+  .vedette-image { min-height: 0; height: 250px; }
+  .vedette-contenu { padding: 20px; }
+  .vedette h3 { font-size: 1.45rem; }
+  .vedette-bas { flex-direction: column; align-items: stretch; }
+  .vedette-prix { text-align: center; }
+  .bouton.gros { width: 100%; }
+
+  /* --- Vêtements --- */
+  .marques { grid-template-columns: 1fr; gap: 14px; }
+  .marque { min-height: 0; padding: 22px; }
+  .marque-bouton { align-self: stretch; text-align: center; }
+
+  /* --- Barre de navigation en bas --- */
+  body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .barre-mobile {
+    display: flex;
+    position: fixed;
+    z-index: 100;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    background: #0a1a33ee;
+    backdrop-filter: blur(10px);
+    border: 1px solid #f4c95d55;
+    border-radius: 20px;
+    padding: 6px;
+    box-shadow: 0 10px 30px #000a;
+  }
+  .barre-mobile a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 0;
+    color: #cfd8e3;
+    text-decoration: none;
+    font-size: 0.68rem;
+    font-weight: 800;
+    border-radius: 14px;
+  }
+  .barre-mobile a span { font-size: 1.3rem; }
+  .barre-mobile a.actif { background: var(--rouge); color: #fff; }
+
+  footer { margin-top: 30px; }
+  .sol { height: 50px; }
+}
+
+/* Petits téléphones */
+@media (max-width: 370px) {
+  .compte div { min-width: 56px; }
+  .compte strong { font-size: 1.25rem; }
+}
+
+/* Si la personne préfère moins d'animations */
+@media (prefers-reduced-motion: reduce) {
+  #neige, .traineau { display: none; }
+  .guirlande span, .etoiles span, .glisser { animation: none; }
 }

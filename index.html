@@ -2,73 +2,136 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1a33">
   <title>Ma liste de Noël 🎄</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
+
   <!-- Flocons de neige (créés par le script en bas) -->
   <div id="neige"></div>
 
-  <header>
-    <p class="petit-titre">🎅 Noël 2026</p>
-    <h1>Ma liste de Noël</h1>
-    <p class="intro">Voici les cadeaux qui me feraient plaisir. Clique sur un bouton pour aller sur le site du cadeau !</p>
-    <p class="compte-a-rebours" id="compte"></p>
+  <!-- ============ EN-TÊTE : ciel de nuit ============ -->
+  <header class="ciel">
+    <div class="guirlande" id="guirlande"></div>
+    <div class="etoiles" id="etoiles"></div>
+    <div class="lune"></div>
+    <div class="traineau">🦌🦌🛷</div>
 
-    <!-- Menu pour aller directement à un cadeau -->
-    <nav class="menu">
-      <a href="#tablette">📱 Tablette</a>
-      <a href="#casque">🎧 Casque Nothing</a>
-      <a href="#autres">🎮 Casque gaming</a>
-      <a href="#autres">🪒 Rasoir</a>
-      <a href="#vetements">👕 Vêtements</a>
-    </nav>
+    <div class="entete-contenu">
+      <p class="petit-titre">✦ Noël 2026 ✦</p>
+      <h1>Ma liste <span>de</span> Noël</h1>
+      <p class="intro">Voici les cadeaux qui me feraient plaisir 🎁<br>Touchez un bouton pour aller sur le site du cadeau.</p>
+
+      <!-- Compte à rebours -->
+      <div class="compte" id="compte">
+        <div><strong id="cj">0</strong><span>jours</span></div>
+        <div><strong id="ch">0</strong><span>heures</span></div>
+        <div><strong id="cm">0</strong><span>min</span></div>
+        <div><strong id="cs">0</strong><span>sec</span></div>
+      </div>
+
+      <!-- Menu (ordinateur) -->
+      <nav class="menu">
+        <a href="#tablette">📱 Tablette</a>
+        <a href="#casque">🎧 Casque Nothing</a>
+        <a href="#autres">🎮 Casque gaming</a>
+        <a href="#autres">🪒 Rasoir</a>
+        <a href="#vetements">👕 Vêtements</a>
+      </nav>
+    </div>
+
+    <!-- Sapins et collines -->
+    <svg class="foret" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 120 C 240 70 420 140 720 100 C 1000 62 1200 130 1440 90 L1440 170 L0 170 Z" fill="#11301f"/>
+      <g fill="#0c2618">
+        <polygon points="80,130 110,40 140,130"/><polygon points="130,135 150,75 170,135"/>
+        <polygon points="300,125 335,30 370,125"/><polygon points="360,130 382,70 404,130"/>
+        <polygon points="560,120 590,50 620,120"/>
+        <polygon points="840,110 880,20 920,110"/><polygon points="905,118 930,60 955,118"/>
+        <polygon points="1100,125 1130,45 1160,125"/>
+        <polygon points="1290,115 1330,25 1370,115"/><polygon points="1360,120 1385,65 1410,120"/>
+      </g>
+      <path d="M0 150 C 300 120 520 165 820 140 C 1100 118 1260 150 1440 135 L1440 170 L0 170 Z" fill="#0b2218"/>
+    </svg>
   </header>
 
-  <!-- ===== 1) Tablette ===== -->
-  <section class="section" id="tablette">
-    <p class="numero">Cadeau n°1</p>
-    <h2 class="titre-section">📱 Une tablette <span>— l'une ou l'autre, au choix</span></h2>
-    <div class="duo" id="zone-tablettes"></div>
-    <h3 class="titre-compare">⚖️ Comparatif des tablettes</h3>
-    <div class="tableau-conteneur"><table id="table-tablettes"></table></div>
-    <p class="verdict" id="resume-tablettes"></p>
-  </section>
+  <main>
 
-  <!-- ===== 2) Casque Nothing ===== -->
-  <section class="section" id="casque">
-    <p class="numero">Cadeau n°2</p>
-    <h2 class="titre-section">🎧 Un casque Nothing <span>— l'un ou l'autre, au choix</span></h2>
-    <div class="duo" id="zone-casques"></div>
-    <h3 class="titre-compare">⚖️ Comparatif des casques</h3>
-    <div class="tableau-conteneur"><table id="table-casques"></table></div>
-    <p class="verdict" id="resume-casques"></p>
-  </section>
+    <!-- ============ 1) TABLETTE ============ -->
+    <section class="section" id="tablette">
+      <p class="etiquette">Cadeau n°1</p>
+      <h2 class="titre-section">📱 Une tablette</h2>
+      <p class="sous-titre">L'une <strong>ou</strong> l'autre, au choix</p>
+      <p class="glisser">👉 Glissez pour voir l'autre</p>
+      <div class="duo" id="zone-tablettes"></div>
 
-  <!-- ===== 3) Les autres cadeaux ===== -->
-  <section class="section" id="autres">
-    <p class="numero">Cadeaux n°3 et n°4</p>
-    <h2 class="titre-section">⭐ Et aussi sur ma liste</h2>
-    <div id="zone-vedettes"></div>
-  </section>
+      <h3 class="titre-compare">⚖️ Le comparatif</h3>
+      <table class="comparatif" id="table-tablettes"></table>
+      <p class="verdict" id="resume-tablettes"></p>
+    </section>
 
-  <!-- ===== 4) Vêtements ===== -->
-  <section class="section" id="vetements">
-    <p class="numero">Cadeau n°5</p>
-    <h2 class="titre-section">👕 Des vêtements <span>— vous connaissez mes goûts 😉</span></h2>
-    <p class="intro-vetements">Vous pouvez prendre ce que vous voulez dans une de ces marques :</p>
-    <div class="marques" id="zone-marques"></div>
-  </section>
+    <div class="separateur">✦ ❄ ✦</div>
 
+    <!-- ============ 2) CASQUE NOTHING ============ -->
+    <section class="section" id="casque">
+      <p class="etiquette">Cadeau n°2</p>
+      <h2 class="titre-section">🎧 Un casque Nothing</h2>
+      <p class="sous-titre">L'un <strong>ou</strong> l'autre, au choix</p>
+      <p class="glisser">👉 Glissez pour voir l'autre</p>
+      <div class="duo" id="zone-casques"></div>
+
+      <h3 class="titre-compare">⚖️ Le comparatif</h3>
+      <table class="comparatif" id="table-casques"></table>
+      <p class="verdict" id="resume-casques"></p>
+    </section>
+
+    <div class="separateur">✦ ❄ ✦</div>
+
+    <!-- ============ 3) AUTRES CADEAUX ============ -->
+    <section class="section" id="autres">
+      <p class="etiquette">Cadeaux n°3 et n°4</p>
+      <h2 class="titre-section">⭐ Et aussi sur ma liste</h2>
+      <div id="zone-vedettes"></div>
+    </section>
+
+    <div class="separateur">✦ ❄ ✦</div>
+
+    <!-- ============ 4) VÊTEMENTS ============ -->
+    <section class="section" id="vetements">
+      <p class="etiquette">Cadeau n°5</p>
+      <h2 class="titre-section">👕 Des vêtements</h2>
+      <p class="sous-titre">Vous connaissez mes goûts 😉 Prenez ce que vous voulez dans une de ces marques :</p>
+      <div class="marques" id="zone-marques"></div>
+    </section>
+
+  </main>
+
+  <!-- ============ PIED DE PAGE : sol enneigé ============ -->
   <footer>
-    <p>Fait avec ❤️ par Nolan · Joyeux Noël !</p>
-    <p class="note">Prix relevés le 1er décembre 2026, ils peuvent changer.</p>
+    <svg class="sol" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60 C 200 10 420 90 720 50 C 1000 15 1220 80 1440 40 L1440 120 L0 120 Z" fill="#eef4f8"/>
+    </svg>
+    <div class="pied">
+      <p class="bonhomme">⛄🎄🎁</p>
+      <p>Fait avec ❤️ par Nolan · <strong>Joyeux Noël !</strong></p>
+      <p class="note">Prix relevés le 1er décembre 2026, ils peuvent changer.</p>
+    </div>
   </footer>
 
-  <script src="cadeaux.js?v=4"></script>
+  <!-- Barre de navigation (téléphone) -->
+  <nav class="barre-mobile" id="barre-mobile">
+    <a href="#tablette"><span>📱</span>Tablette</a>
+    <a href="#casque"><span>🎧</span>Casque</a>
+    <a href="#autres"><span>🎮</span>Gaming</a>
+    <a href="#autres" data-meme="autres"><span>🪒</span>Rasoir</a>
+    <a href="#vetements"><span>👕</span>Habits</a>
+  </nav>
+
+  <script src="cadeaux.js?v=5"></script>
   <script>
     // Si une image ne charge pas, on affiche un emoji à la place
     function imageCassee(img, emoji) {
@@ -78,7 +141,7 @@
       img.replaceWith(span);
     }
 
-    // ---- Affiche deux produits côte à côte avec "OU" au milieu ----
+    // ---------- Deux produits au choix (côte à côte, ou à glisser sur téléphone) ----------
     function afficherDuo(idZone, produits, emoji) {
       const zone = document.getElementById(idZone);
       produits.forEach(function (p, i) {
@@ -93,7 +156,8 @@
 
         zone.innerHTML += `
           <article class="carte">
-            <div class="image"><img src="${p.image}" alt="${p.nom}" onerror="imageCassee(this, '${emoji}')"></div>
+            <span class="choix">Choix ${i + 1}</span>
+            <div class="image"><img src="${p.image}" alt="${p.nom}" loading="lazy" onerror="imageCassee(this, '${emoji}')"></div>
             <div class="contenu">
               <div class="haut"><h3>${p.nom}</h3><span class="prix">${p.prix}</span></div>
               <p>${p.desc}</p>
@@ -110,14 +174,16 @@
       });
     }
 
-    // ---- Affiche un tableau comparatif ----
+    // ---------- Tableau comparatif ----------
+    // Sur téléphone, chaque ligne devient une petite carte (grâce au CSS et à data-produit)
     function afficherComparatif(idTable, produits, lignes) {
-      let html = `<thead><tr><th></th><th>${produits[0].nom}</th><th>${produits[1].nom}</th></tr></thead><tbody>`;
+      const n1 = produits[0].nom, n2 = produits[1].nom;
+      let html = `<thead><tr><th></th><th>${n1}</th><th>${n2}</th></tr></thead><tbody>`;
       lignes.forEach(function (l) {
         html += `<tr>
           <th>${l[0]}</th>
-          <td class="${l[3] === 1 ? "mieux" : ""}">${l[1]}</td>
-          <td class="${l[3] === 2 ? "mieux" : ""}">${l[2]}</td>
+          <td data-produit="${n1}" class="${l[3] === 1 ? "mieux" : ""}">${l[1]}</td>
+          <td data-produit="${n2}" class="${l[3] === 2 ? "mieux" : ""}">${l[2]}</td>
         </tr>`;
       });
       document.getElementById(idTable).innerHTML = html + "</tbody>";
@@ -131,17 +197,17 @@
     afficherComparatif("table-casques", casques, comparatifCasques);
     document.getElementById("resume-casques").innerHTML = "👉 <strong>En résumé :</strong> " + resumeCasques;
 
-    // ---- Les cadeaux mis en avant (grandes cartes) ----
+    // ---------- Cadeaux mis en avant ----------
     const zoneVedettes = document.getElementById("zone-vedettes");
     vedettes.forEach(function (v, i) {
       const points = v.points.map(function (p) { return "<li>" + p + "</li>"; }).join("");
       const ancien = v.ancienPrix ? `<span class="ancien-prix">${v.ancienPrix}</span>` : "";
       const bonPlanHTML = v.bonPlan ? `<p class="bon-plan">💡 ${v.bonPlan}</p>` : "";
-      const sens = i % 2 === 1 ? "inverse" : "";   // une carte sur deux : image à droite
+      const sens = i % 2 === 1 ? "inverse" : "";
 
       zoneVedettes.innerHTML += `
         <article class="vedette ${sens}">
-          <div class="vedette-image"><img src="${v.image}" alt="${v.nom}" onerror="imageCassee(this, '🎁')"></div>
+          <div class="vedette-image"><img src="${v.image}" alt="${v.nom}" loading="lazy" onerror="imageCassee(this, '🎁')"></div>
           <div class="vedette-contenu">
             <span class="badge">${v.badge}</span>
             <h3>${v.nom}</h3>
@@ -156,7 +222,7 @@
         </article>`;
     });
 
-    // ---- Les marques de vêtements ----
+    // ---------- Marques de vêtements ----------
     const zoneMarques = document.getElementById("zone-marques");
     marquesVetements.forEach(function (m) {
       zoneMarques.innerHTML += `
@@ -167,25 +233,67 @@
         </a>`;
     });
 
-    // ---- Compte à rebours jusqu'à Noël ----
-    const maintenant = new Date();
-    let noel = new Date(maintenant.getFullYear(), 11, 25);
-    if (maintenant > noel) noel = new Date(maintenant.getFullYear() + 1, 11, 25);
-    const jours = Math.ceil((noel - maintenant) / (1000 * 60 * 60 * 24));
-    document.getElementById("compte").textContent =
-      jours === 0 ? "🎁 C'est Noël !" : "⏳ Plus que " + jours + " jours avant Noël";
+    // ---------- Compte à rebours (mis à jour chaque seconde) ----------
+    function majCompte() {
+      const maintenant = new Date();
+      let noel = new Date(maintenant.getFullYear(), 11, 25);
+      if (maintenant > new Date(maintenant.getFullYear(), 11, 26)) noel = new Date(maintenant.getFullYear() + 1, 11, 25);
+      const reste = Math.max(0, Math.floor((noel - maintenant) / 1000));
+      document.getElementById("cj").textContent = Math.floor(reste / 86400);
+      document.getElementById("ch").textContent = Math.floor(reste % 86400 / 3600);
+      document.getElementById("cm").textContent = Math.floor(reste % 3600 / 60);
+      document.getElementById("cs").textContent = reste % 60;
+    }
+    majCompte();
+    setInterval(majCompte, 1000);
 
-    // ---- Neige ----
+    // ---------- Guirlande lumineuse ----------
+    const guirlande = document.getElementById("guirlande");
+    const couleurs = ["#ff3b4e", "#ffd447", "#3ddc84", "#4fc3ff", "#ff8a3d", "#d77bff"];
+    const nbAmpoules = window.innerWidth < 600 ? 14 : 30;
+    for (let i = 0; i < nbAmpoules; i++) {
+      const a = document.createElement("span");
+      a.style.setProperty("--c", couleurs[i % couleurs.length]);
+      a.style.animationDelay = (i % 3) * 0.5 + "s";
+      guirlande.appendChild(a);
+    }
+
+    // ---------- Étoiles dans le ciel ----------
+    const ciel = document.getElementById("etoiles");
+    for (let i = 0; i < 60; i++) {
+      const e = document.createElement("span");
+      e.style.left = Math.random() * 100 + "%";
+      e.style.top = Math.random() * 70 + "%";
+      e.style.animationDelay = (Math.random() * 3) + "s";
+      ciel.appendChild(e);
+    }
+
+    // ---------- Neige (moins de flocons sur téléphone) ----------
     const neige = document.getElementById("neige");
-    for (let i = 0; i < 40; i++) {
+    const nbFlocons = window.innerWidth < 600 ? 22 : 45;
+    for (let i = 0; i < nbFlocons; i++) {
       const flocon = document.createElement("span");
-      flocon.textContent = "❄";
+      flocon.textContent = Math.random() < 0.5 ? "❄" : "•";
       flocon.style.left = Math.random() * 100 + "vw";
       flocon.style.fontSize = (8 + Math.random() * 14) + "px";
-      flocon.style.animationDuration = (6 + Math.random() * 10) + "s";
-      flocon.style.animationDelay = (-Math.random() * 16) + "s";
+      flocon.style.opacity = 0.4 + Math.random() * 0.6;
+      flocon.style.animationDuration = (7 + Math.random() * 10) + "s";
+      flocon.style.animationDelay = (-Math.random() * 17) + "s";
       neige.appendChild(flocon);
     }
+
+    // ---------- Barre du téléphone : allume l'onglet de la section visible ----------
+    const liensBarre = document.querySelectorAll("#barre-mobile a");
+    const observateur = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        if (entree.isIntersecting) {
+          liensBarre.forEach(function (lien) {
+            lien.classList.toggle("actif", lien.getAttribute("href") === "#" + entree.target.id && !lien.dataset.meme);
+          });
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main .section").forEach(function (s) { observateur.observe(s); });
   </script>
 </body>
 </html>
